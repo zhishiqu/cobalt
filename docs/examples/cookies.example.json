@@ -1,4 +1,7 @@
 {
+    "bilibili": [
+        "SESSDATA=<replace_this>; bili_jct=<replace_this>; buvid3=<replace_this>"
+    ],
     "instagram": [
         "mid=<replace>; ig_did=<with>; csrftoken=<your>; ds_user_id=<own>; sessionid=<cookies>"
     ],

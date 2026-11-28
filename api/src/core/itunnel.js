@@ -30,9 +30,12 @@ const streamTunnel = (req, res) => {
         return;
     }
 
+    // headers explicitly set by the service take precedence over the ones
+    // sent by the local client (e.g. ffmpeg's user-agent must not override
+    // a user-agent that the upstream service expects)
     streamInfo.headers = new Map([
+        ...Object.entries(req.headers),
         ...(streamInfo.headers || []),
-        ...Object.entries(req.headers)
     ]);
 
     return stream(res, { type: 'internal', data: streamInfo });

@@ -1,0 +1,63 @@
+{
+    "auth.jwt.missing": "无法向处理实例进行身份验证，因为缺少访问令牌。请过几秒后重试或刷新页面！",
+    "auth.jwt.invalid": "无法向处理实例进行身份验证，因为访问令牌无效。请过几秒后重试或刷新页面！",
+    "auth.turnstile.missing": "无法向处理实例进行身份验证，因为缺少验证码答案。请过几秒后重试或刷新页面！",
+    "auth.turnstile.invalid": "无法向处理实例进行身份验证，因为验证码答案无效。请过几秒后重试或刷新页面！",
+
+    "auth.key.missing": "使用此处理实例需要一个访问密钥，但当前缺失。请在实例设置中添加！",
+    "auth.key.not_api_key": "使用此处理实例需要一个访问密钥，但当前缺失。请在实例设置中添加！",
+
+    "auth.key.invalid": "访问密钥无效。请在实例设置中重置并使用正确的密钥！",
+    "auth.key.not_found": "找不到你使用的访问密钥。你确定此实例有你的密钥吗？",
+    "auth.key.invalid_ip": "无法解析你的 ip 地址。出现严重错误。请报告此问题！",
+    "auth.key.ip_not_allowed": "你的 ip 地址不允许使用此访问密钥。请使用其他实例或网络！",
+    "auth.key.ua_not_allowed": "你的用户代理不允许使用此访问密钥。请使用其他客户端或设备！",
+
+    "unreachable": "无法连接到处理实例。请检查你的网络连接后重试！",
+    "timed_out": "处理实例响应时间过长。它目前可能负载过高，请过几秒后重试！",
+    "rate_exceeded": "你的请求过于频繁。请在 {{ limit }} 秒后重试。",
+    "capacity": "cobalt 已达到容量上限，目前无法处理你的请求。请过几秒后重试！",
+
+    "generic": "出了点问题，我没能为你获取任何内容，请过几秒后重试。如果问题持续存在，请报告！",
+    "unknown_response": "无法读取处理实例返回的响应。这可能是由于网页应用版本过旧导致的。请重新加载应用后重试！",
+    "invalid_body": "无法将请求发送到处理实例。这可能是由于网页应用版本过旧导致的。请重新加载应用后重试！",
+
+    "service.unsupported": "此服务尚不受支持。你粘贴的链接正确吗？",
+    "service.disabled": "cobalt 通常支持此服务，但此处理实例已将其禁用。请试试来自其他服务的链接！",
+    "service.audio_not_supported": "此服务不支持音频提取。请试试来自其他服务的链接！",
+
+    "link.invalid": "你的链接无效，或此服务尚不受支持。你粘贴的链接正确吗？",
+    "link.unsupported": "{{ service }} 受支持，但我无法识别你的链接。你粘贴的链接正确吗？",
+
+    "fetch.fail": "从 {{ service }} 获取信息时出了点问题，我没能为你获取任何内容。如果问题持续存在，请报告！",
+    "fetch.critical": "{{ service }} 模块返回了我不认识的错误。请过几秒后重试，如果问题持续存在，请报告！",
+    "fetch.critical.core": "某个核心模块返回了我不认识的错误。请过几秒后重试，如果问题持续存在，请报告！",
+    "fetch.empty": "找不到我可以为你下载的任何媒体。你确定粘贴的链接正确吗？",
+    "fetch.rate": "处理实例被 {{ service }} 限流了。请过几秒后重试！",
+    "fetch.short_link": "无法从短链接获取信息。你确定它有效吗？如果有效但仍出现此错误，请报告此问题！",
+
+    "content.too_long": "你请求的媒体太长。此实例的时长限制为 {{ limit }} 分钟。请试试更短的内容！",
+
+    "content.video.unavailable": "我无法访问此视频。它可能受到 {{ service }} 方面的限制。请换个链接试试！",
+    "content.video.live": "此视频当前正在直播，所以我暂时无法下载。请等直播结束后重试！",
+    "content.video.private": "此视频是私密的，所以我无法访问。请更改其可见性，或换个视频试试！",
+    "content.video.age": "此视频有年龄限制，所以我无法匿名访问。请重试或换个链接试试！",
+    "content.video.region": "此视频有区域限制，而处理实例位于其他地区。请换个链接试试！",
+
+    "content.region": "此内容有区域限制，而处理实例位于其他地区。请换个链接试试！",
+    "content.paid": "此内容需要购买。cobalt 无法下载付费内容。请换个链接试试！",
+
+    "content.post.unavailable": "找不到关于此帖子的任何内容。它的可见性可能受限，或者它不存在。请确认你的链接有效，过几秒后重试！",
+    "content.post.private": "无法获取关于此帖子的任何内容，因为它来自私密账号。请换个链接试试！",
+    "content.post.age": "此帖子有年龄限制，所以我无法匿名访问。请重试或换个链接试试！",
+
+    "youtube.no_matching_format": "youtube 没有返回任何可接受的格式。cobalt 可能不支持这些格式，或者 youtube 那边正在重新编码。请稍后重试，如果问题持续存在，请报告！",
+    "youtube.decipher": "youtube 更新了其解密算法，我无法提取视频信息。请过几秒后重试，如果问题持续存在，请报告！",
+    "youtube.login": "无法获取此视频，因为 youtube 要求处理实例证明自己不是机器人。请过几秒后重试，如果仍然不行，请报告此问题！",
+    "youtube.token_expired": "无法获取此视频，因为 youtube 令牌已过期且未刷新。请过几秒后重试，如果仍然不行，请报告此问题！",
+    "youtube.no_hls_streams": "找不到此视频匹配的 HLS 流。请尝试在未启用 HLS 的情况下下载！",
+    "youtube.api_error": "youtube 更新了其 api 的某些内容，我无法获取此视频的任何信息。请过几秒后重试，如果问题持续存在，请报告！",
+    "youtube.disabled_main_instance": "由于 youtube 方面的限制以及大规模下无限维护成本，主实例上的 youtube 下载已被禁用。\n\n对由此带来的不便我们深表歉意，并鼓励你为此自行托管 API 实例。",
+    "youtube.drm": "此 youtube 视频受 widevine DRM 保护，所以我无法下载。请换个链接试试！",
+    "youtube.no_session_tokens": "无法获取 youtube 所需的会话令牌。这可能是由 youtube 方面的限制导致的。请过几秒后重试，如果问题持续存在，请报告！"
+}

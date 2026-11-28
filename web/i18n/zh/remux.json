@@ -1,0 +1,8 @@
+{
+    "bullet.purpose.title": "重新封装有什么作用？",
+    "bullet.purpose.description": "重新封装可修复文件容器方面的任何问题，例如缺失时间信息。它有助于提升与旧软件（如 vegas pro 和 windows media player）的兼容性。",
+    "bullet.explainer.title": "它是如何工作的？",
+    "bullet.explainer.description": "重新封装会提取现有的编解码数据并将其复制到新的媒体容器中。它是无损的；媒体数据不会被重新编码。",
+    "bullet.privacy.title": "设备端处理",
+    "bullet.privacy.description": "cobalt 在本地重新封装文件。文件永远不会离开你的设备，因此处理几乎瞬间完成。"
+}

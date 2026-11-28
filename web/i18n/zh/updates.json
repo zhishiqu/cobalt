@@ -1,0 +1,4 @@
+{
+    "button.next": "前往较旧的更新日志（{{ value }}）",
+    "button.previous": "前往较新的更新日志（{{ value }}）"
+}

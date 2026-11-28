@@ -21,7 +21,8 @@ for (const [path, loader] of Object.entries(locFiles)) {
     };
 }
 
-const defaultLocale = 'en';
+const defaultLocale = 'zh';
+const fallbackLocale = 'en';
 const languages: Record<string, string> = _languages;
 
 const config: Config<{
@@ -30,7 +31,7 @@ const config: Config<{
     limit?: number;
     service?: string;
 }> = {
-    fallbackLocale: defaultLocale,
+    fallbackLocale,
     translations: Object.keys(parsedLocfiles).reduce((obj, lang) => {
         languages[lang] ??= `${lang} (missing name)`;
 

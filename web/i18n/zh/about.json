@@ -1,0 +1,35 @@
+{
+    "page.general": "cobalt 是什么？",
+
+    "page.community": "社区与支持",
+
+    "page.privacy": "隐私政策",
+    "page.terms": "条款与道德准则",
+    "page.credits": "致谢与许可",
+
+    "heading.general": "通用条款",
+    "heading.licenses": "许可证",
+    "heading.summary": "保存你热爱内容的最佳方式",
+    "heading.privacy_efficiency": "领先的隐私与效率",
+    "heading.community": "开放社区",
+    "heading.local": "本地处理",
+    "heading.saving": "保存",
+    "heading.encryption": "加密",
+    "heading.plausible": "匿名流量分析",
+    "heading.cloudflare": "网络隐私与安全",
+    "heading.responsibility": "用户责任",
+    "heading.abuse": "举报滥用",
+    "heading.motivation": "动机",
+    "heading.testers": "测试人员",
+    "heading.partners": "合作伙伴",
+
+    "support.github": "查看 cobalt 的源代码、贡献更改或报告问题",
+    "support.discord": "与社区和开发者聊聊 cobalt，或寻求帮助",
+    "support.twitter": "在你的 twitter 时间线上关注 cobalt 的更新与开发",
+    "support.telegram": "通过 telegram 频道随时了解 cobalt 的最新更新",
+    "support.bluesky": "在你的 bluesky 动态中关注 cobalt 的更新与开发",
+
+    "support.description.issue": "如果你想报告 bug 或其他反复出现的问题，请在 github 上进行。",
+    "support.description.help": "其他问题请使用 discord。在 #cobalt-support 中恰当描述问题，否则没人能帮到你。",
+    "support.description.best-effort": "所有支持都是尽力而为、无法保证，回复可能需要一些时间。"
+}

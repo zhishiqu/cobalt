@@ -1,0 +1,161 @@
+{
+    "page.appearance": "外观",
+    "page.privacy": "隐私",
+    "page.video": "视频",
+    "page.audio": "音频",
+    "page.metadata": "元数据",
+    "page.advanced": "高级",
+    "page.debug": "开发者信息",
+    "page.instances": "实例",
+    "page.local": "本地处理",
+    "page.accessibility": "无障碍",
+
+    "theme": "主题",
+    "theme.auto": "自动",
+    "theme.light": "浅色",
+    "theme.dark": "深色",
+    "theme.description": "自动主题会根据你设备的显示模式在浅色和深色主题之间切换。",
+
+    "video.quality": "视频质量",
+    "video.quality.max": "8k+",
+    "video.quality.2160": "4k",
+    "video.quality.1440": "1440p",
+    "video.quality.1080": "1080p",
+    "video.quality.720": "720p",
+    "video.quality.480": "480p",
+    "video.quality.360": "360p",
+    "video.quality.240": "240p",
+    "video.quality.144": "144p",
+    "video.quality.description": "如果首选的视频质量不可用，则会改选次优的质量。",
+
+    "video.youtube.codec": "首选的 youtube 视频编解码器",
+    "video.youtube.codec.description": "h264：兼容性最佳，质量一般。最高质量限制为 1080p。 \nav1：质量和效率最佳。支持 8k 和 HDR。 \nvp9：质量与 av1 相同，但文件约大 2 倍。支持 4k 和 HDR。\n\nav1 和 vp9 尚未被广泛支持，你可能需要使用额外的软件来播放或编辑它们。如果首选的编解码器不可用，cobalt 会选择次优的编解码器。",
+
+    "video.youtube.container": "youtube 文件容器",
+    "video.youtube.container.description": "当选择“自动”时，cobalt 会根据所选的编解码器自动选择最佳容器：h264 使用 mp4；vp9/av1 使用 webm。",
+
+    "video.youtube.hls": "youtube hls 格式",
+    "video.youtube.hls.title": "视频和音频优先使用 hls",
+    "video.youtube.hls.description": "此模式下仅提供 h264 和 vp9 编解码器。原始音频编解码器为 aac，为了兼容性会被重新编码，音频质量可能略逊于非 HLS 的版本。\n\n此选项为实验性功能，未来可能会被移除或更改。",
+
+    "video.twitter.gif": "twitter/x",
+    "video.twitter.gif.title": "将循环视频转换为 GIF",
+    "video.twitter.gif.description": "GIF 转换效率低，转换后的文件可能大得离谱且质量很低。",
+
+    "video.h265": "高效视频编解码器",
+    "video.h265.title": "允许视频使用 h265",
+    "video.h265.description": "允许以更高的质量从 tiktok 等平台下载视频，但会牺牲兼容性。",
+
+    "audio.format": "音频格式",
+    "audio.format.best": "最佳",
+    "audio.format.mp3": "mp3",
+    "audio.format.ogg": "ogg",
+    "audio.format.wav": "wav",
+    "audio.format.opus": "opus",
+    "audio.format.description": "除“最佳”以外的所有格式都会从源格式转换而来，会有一定的质量损失。当选择“最佳”格式时，音频会尽可能保留其原始格式。",
+
+    "audio.bitrate": "音频比特率",
+    "audio.bitrate.kbps": "kb/s",
+    "audio.bitrate.description": "比特率仅在将音频转换为有损格式时生效。cobalt 无法提升源音频的质量，因此选择高于 128kbps 的比特率可能只会增大文件体积，而听不出任何差别。感知质量因格式而异。",
+
+    "audio.youtube.dub": "youtube 音轨",
+    "audio.youtube.dub.title": "首选配音语言",
+    "audio.youtube.dub.description": "如果所选语言有配音音轨，cobalt 将使用它。如果没有，则会改用原始音轨。",
+    "youtube.dub.original": "原始",
+
+    "subtitles": "字幕",
+    "subtitles.title": "首选字幕语言",
+    "subtitles.description": "如果有所选语言的字幕可用，cobalt 会将其添加到下载的文件中。\n\n某些服务没有语言选择，如果是这种情况，只要你选择了任意语言，cobalt 就会添加唯一可用的字幕轨道。",
+    "subtitles.none": "无",
+
+    "audio.youtube.better_audio": "youtube 音频质量",
+    "audio.youtube.better_audio.title": "优先选择更高质量",
+    "audio.youtube.better_audio.description": "在音频模式下，cobalt 会尝试选择最高质量的音频。根据 youtube 的响应、当前流量和服务器状态，它可能不可用。自定义实例可能不支持此选项。",
+
+    "audio.tiktok.original": "tiktok",
+    "audio.tiktok.original.title": "下载原始声音",
+    "audio.tiktok.original.description": "cobalt 会下载视频中的声音，而不会做任何帖子作者的改动。",
+
+    "metadata.filename": "文件名样式",
+    "metadata.filename.classic": "经典",
+    "metadata.filename.basic": "基础",
+    "metadata.filename.pretty": "美观",
+    "metadata.filename.nerdy": "极客",
+    "metadata.filename.description": "文件名样式仅用于由 cobalt 隧道传输的文件。某些服务不支持除经典以外的文件名样式。",
+
+    "metadata.filename.preview.video": "视频标题 - 视频作者",
+    "metadata.filename.preview.audio": "音频标题 - 音频作者",
+    "filename.preview_desc.video": "视频文件预览",
+    "filename.preview_desc.audio": "音频文件预览",
+
+    "metadata.file": "文件元数据",
+    "metadata.disable.title": "禁用文件元数据",
+    "metadata.disable.description": "标题、艺术家和其他信息将不会被添加到文件中。",
+
+    "saving.title": "保存方式",
+    "saving.ask": "询问",
+    "saving.download": "下载",
+    "saving.share": "分享",
+    "saving.copy": "复制",
+    "saving.description": "从 cobalt 保存文件或链接的首选方式。如果首选方式不可用或出了问题，cobalt 会询问你接下来该怎么做。",
+
+    "accessibility.visual": "视觉",
+    "accessibility.haptics": "触感",
+    "accessibility.behavior": "行为",
+
+    "accessibility.transparency.title": "减少视觉透明度",
+    "accessibility.transparency.description": "表面的透明度和所有模糊效果都将被降低。这也能提升性能较弱的设备上的 ui 性能。",
+    "accessibility.motion.title": "减少动态效果",
+    "accessibility.motion.description": "将尽可能禁用动画和过渡效果。",
+    "accessibility.haptics.title": "禁用触感反馈",
+    "accessibility.haptics.description": "所有触感效果都将被禁用。",
+    "accessibility.auto_queue.title": "不要自动打开队列",
+    "accessibility.auto_queue.description": "当有新项目加入处理队列时，队列不会自动打开。进度仍会显示，你仍可以手动打开它。",
+
+    "language": "语言",
+    "language.auto.title": "自动选择",
+    "language.auto.description": "如果有可用的翻译，cobalt 将使用你浏览器的默认语言。如果没有，则会改用英语。",
+    "language.preferred.title": "首选语言",
+    "language.preferred.description": "当自动选择被禁用时，将使用此语言。任何未翻译的文本将以英语显示。\n\n某些语言使用社区提供的翻译，可能不准确或不完整。",
+
+    "privacy.analytics": "匿名流量分析",
+    "privacy.analytics.title": "不参与流量分析",
+    "privacy.analytics.description": "匿名流量分析用于获取 cobalt 活跃用户的大致数量。永远不会存储任何可识别你身份的信息。所有处理的数据都会被匿名化并汇总。\n\n我们使用自托管的 plausible 实例，它不使用 cookie，并完全符合 GDPR、CCPA 和 PECR。",
+    "privacy.analytics.learnmore": "进一步了解 plausible 对隐私的坚持。",
+
+    "privacy.tunnel": "隧道传输",
+    "privacy.tunnel.title": "始终通过隧道传输文件",
+    "privacy.tunnel.description": "cobalt 将隐藏你的 ip 地址、浏览器信息，并绕过本地网络限制。启用后，文件还会拥有可读的文件名，否则它们会是一堆乱码。",
+
+    "advanced.debug": "调试",
+    "advanced.debug.title": "启用开发者功能",
+    "advanced.debug.description": "让你轻松访问对调试有用的应用信息。启用此功能不会以任何方式影响 cobalt 的功能。",
+
+    "processing.community": "社区实例",
+    "processing.enable_custom.title": "使用自定义处理服务器",
+    "processing.enable_custom.description": "如果你愿意，cobalt 将使用自定义处理实例。尽管 cobalt 已采取一些安全措施，但对于通过社区实例造成的任何损害，我们概不负责，因为我们无法控制它们。\n\n请留意你使用的实例，并确保它们由你信任的人托管。",
+
+    "processing.access_key": "实例访问密钥",
+    "processing.access_key.title": "使用实例访问密钥",
+    "processing.access_key.description": "cobalt 将使用此密钥向处理实例发起请求，而不是使用其他身份验证方式。请确保该实例支持 api 密钥！",
+
+    "processing.custom_instance.input.alt_text": "自定义实例域名",
+    "processing.access_key.input.alt_text": "u-u-i-d 访问密钥",
+
+    "advanced.settings_data": "设置数据",
+    "advanced.local_storage": "本地存储",
+
+    "local.saving": "本地媒体处理",
+    "local.saving.description": "下载媒体时，重新封装和转码将在设备端而非云端完成。你将在处理队列中看到详细的进度。\n\n禁用：不使用本地处理。处理实例可以强制使用本地处理，因此此选项可能不会生效。\n首选：需要额外处理的媒体将通过处理队列下载，但其余媒体将由浏览器的下载管理器下载。\n强制：所有媒体都将始终通过处理队列代理下载。\n\n设备端独有的功能不受此设置影响，它们始终在本地运行。",
+    "local.saving.disabled": "禁用",
+    "local.saving.preferred": "首选",
+    "local.saving.forced": "强制",
+
+    "local.webcodecs": "webcodecs",
+    "local.webcodecs.title": "使用 webcodecs 进行设备端处理",
+    "local.webcodecs.description": "在解码或编码文件时，cobalt 会尝试使用 webcodecs。此功能允许对媒体文件进行 GPU 加速处理，这意味着所有解码和编码都会快得多。\n\n此功能的可用性和稳定性取决于你的设备和浏览器的能力。可能会出现故障或无法正常工作。",
+
+    "tabs": "导航",
+    "tabs.hide_remux": "隐藏重新封装标签页",
+    "tabs.hide_remux.description": "如果你不使用重新封装工具，可以将其从导航栏中隐藏。"
+}

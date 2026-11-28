@@ -1,0 +1,27 @@
+{
+    "paste": "粘贴",
+    "paste.long": "粘贴并下载",
+    "auto": "自动",
+    "audio": "音频",
+    "mute": "静音",
+    "input.placeholder": "在此粘贴链接",
+    "terms.note.agreement": "继续即表示你同意",
+    "terms.note.link": "使用条款与道德准则",
+    "services.title": "支持的服务",
+    "services.title_show": "显示支持的服务",
+    "services.title_hide": "隐藏支持的服务",
+    "services.disclaimer": "对某项服务的支持并不意味着归属、认可，也不代表除技术兼容性之外的任何形式的支持。",
+
+    "tutorial.title": "如何在 ios 上保存？",
+    "tutorial.intro": "为了在 ios 上方便地保存媒体，你需要使用分享表单中的配套 siri 快捷指令。",
+    "tutorial.step.1": "添加配套的 siri 快捷指令：",
+    "tutorial.step.2": "在 cobalt 的保存对话框中点击“分享”按钮。",
+    "tutorial.step.3": "在分享表单中选择相应的快捷指令。",
+    "tutorial.outro": "这些快捷指令只能在 cobalt 应用内使用，从其他应用分享链接将无法使用。",
+    "tutorial.shortcut.photos": "保存到照片",
+    "tutorial.shortcut.files": "保存到文件",
+
+    "label.community_instance": "社区实例",
+
+    "tooltip.captcha": "cloudflare turnstile 正在检查你是否为机器人，请稍候！"
+}

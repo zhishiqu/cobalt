@@ -1,7 +1,19 @@
-import { env } from "../../config.js";
+import { env, genericUserAgent } from "../../config.js";
+import { getCookie } from "../cookie/manager.js";
 import { resolveRedirectingURL } from "../url.js";
 
 // TO-DO: higher quality downloads (currently requires an account)
+
+const headers = {
+    "user-agent": genericUserAgent,
+    "referer": "https://www.bilibili.com/",
+};
+
+const fetchJSON = (url, extraHeaders) => fetch(url, {
+    headers: { ...headers, ...extraHeaders },
+})
+    .then(r => r.json())
+    .catch(() => {});
 
 function getBest(content) {
     return content?.filter(v => v.baseUrl || v.url)
@@ -18,37 +30,57 @@ function extractBestQuality(dashData) {
 }
 
 async function com_download(id, partId) {
-    const url = new URL(`https://bilibili.com/video/${id}`);
+    // bilibili pages no longer embed play info, so we query the internal apis
+    // directly. view expects `aid`, while playurl expects `avid`.
+    const isAv = /^av\d+$/i.test(id);
+    const viewParam = isAv ? `aid=${id.slice(2)}` : `bvid=${id}`;
+    const playParam = isAv ? `avid=${id.slice(2)}` : `bvid=${id}`;
 
-    if (partId) {
-        url.searchParams.set('p', partId);
+    // a logged-in cookie unlocks higher qualities (1080p+, 4k, etc.).
+    // cookie is only sent to bilibili's api, never to the cdn.
+    const cookie = getCookie('bilibili');
+    const apiHeaders = cookie ? { cookie: cookie.toString() } : {};
+
+    const view = await fetchJSON(
+        `https://api.bilibili.com/x/web-interface/view?${viewParam}`,
+        apiHeaders
+    );
+
+    if (!view) {
+        return { error: "fetch.fail" };
     }
 
-    const html = await fetch(url, {
-        headers: {
-            "user-agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-        }
-    })
-    .then(r => r.text())
-    .catch(() => {});
-
-    if (!html) {
-        return { error: "fetch.fail" }
-    }
-
-    if (!(html.includes('<script>window.__playinfo__=') && html.includes('"video_codecid"'))) {
+    if (view.code !== 0 || !view.data) {
         return { error: "fetch.empty" };
     }
 
-    const streamData = JSON.parse(
-        html.split('<script>window.__playinfo__=')[1].split('</script>')[0]
-    );
+    const { pages, duration } = view.data;
+    const cid = partId ? pages?.[partId - 1]?.cid : pages?.[0]?.cid;
 
-    if (streamData.data.timelength > env.durationLimit * 1000) {
+    if (!cid) {
+        return { error: "fetch.empty" };
+    }
+
+    if (duration > env.durationLimit) {
         return { error: "content.too_long" };
     }
 
-    const [ video, audio ] = extractBestQuality(streamData.data.dash);
+    const playurl = await fetchJSON(
+        `https://api.bilibili.com/x/player/playurl?${playParam}&cid=${cid}`
+        + '&fnval=4048&fnver=0&fourk=1&qn=127',
+        apiHeaders
+    );
+
+    if (!playurl) {
+        return { error: "fetch.fail" };
+    }
+
+    const dash = playurl.data?.dash;
+    if (!dash) {
+        return { error: "fetch.empty" };
+    }
+
+    const [ video, audio ] = extractBestQuality(dash);
     if (!video || !audio) {
         return { error: "fetch.empty" };
     }
@@ -60,6 +92,7 @@ async function com_download(id, partId) {
 
     return {
         urls: [video.baseUrl, audio.baseUrl],
+        headers,
         audioFilename: `${filenameBase}_audio`,
         filename: `${filenameBase}_${video.width}x${video.height}.mp4`,
     };

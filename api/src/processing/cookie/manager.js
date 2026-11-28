@@ -8,6 +8,7 @@ import { isCluster } from '../../config.js';
 
 const WRITE_INTERVAL = 60000;
 const VALID_SERVICES = new Set([
+    'bilibili',
     'instagram',
     'instagram_bearer',
     'reddit',
