@@ -8,6 +8,7 @@ import { setGlobalDispatcher, EnvHttpProxyAgent, ProxyAgent } from "undici";
 import { randomizeCiphers } from "../misc/randomize-ciphers.js";
 
 import { services } from "../processing/service-config.js";
+import { mockWeixinProvider } from "./fixtures/weixin.js";
 
 const getTestPath = service => path.join('./src/util/tests/', `./${service}.json`);
 const getTests = (service) => loadJSON(getTestPath(service));
@@ -20,7 +21,7 @@ const finnicky = new Set(
     : ['bilibili', 'instagram', 'facebook', 'youtube', 'vk', 'twitter', 'reddit']
 );
 
-const runTestsFor = async (service) => {
+const runTestCases = async (service) => {
     const tests = getTests(service);
     let softFails = 0, fails = 0;
 
@@ -62,6 +63,15 @@ const runTestsFor = async (service) => {
 
     return { fails, softFails };
 }
+
+const runTestsFor = async (service) => {
+    const cleanup = service === "weixin" ? mockWeixinProvider() : undefined;
+    try {
+        return await runTestCases(service);
+    } finally {
+        await cleanup?.();
+    }
+};
 
 const printHeader = (service, padLen) => {
     const padding = padLen - service.length;

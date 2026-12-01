@@ -41,11 +41,11 @@ const subscribe = (keys, fn) => {
 export const loadEnvs = (env = process.env) => {
     const allServices = new Set(Object.keys(services));
     const disabledServices = env.DISABLED_SERVICES?.split(',') || [];
-    const enabledServices = new Set(Object.keys(services).filter(e => {
-        if (!disabledServices.includes(e)) {
-            return e;
-        }
-    }));
+    const wechatChannelsResolverURL = env.WECHAT_CHANNELS_RESOLVER_URL?.trim();
+    const enabledServices = new Set([...allServices].filter(service =>
+        !disabledServices.includes(service)
+        && (service !== "weixin" || wechatChannelsResolverURL)
+    ));
 
     // we need to copy the proxy envs (HTTP_PROXY, HTTPS_PROXY)
     // back into process.env, so that EnvHttpProxyAgent can pick
@@ -115,6 +115,9 @@ export const loadEnvs = (env = process.env) => {
 
         allServices,
         enabledServices,
+        wechatChannelsResolverURL,
+        wechatChannelsMediaHosts: env.WECHAT_CHANNELS_MEDIA_HOSTS?.toLowerCase().split(',')
+            .map(host => host.trim()).filter(Boolean) ?? [],
 
         customInnertubeClient: env.CUSTOM_INNERTUBE_CLIENT,
         ytSessionServer: env.YOUTUBE_SESSION_SERVER,
@@ -139,6 +142,13 @@ export const loadEnvs = (env = process.env) => {
 let loggedProxyWarning = false;
 
 export const validateEnvs = async (env) => {
+    if (env.wechatChannelsResolverURL) {
+        const url = URL.canParse(env.wechatChannelsResolverURL) && new URL(env.wechatChannelsResolverURL);
+        if (!url || !/^https?:$/.test(url.protocol) || url.username || url.password || url.search || url.hash) {
+            throw new Error("WECHAT_CHANNELS_RESOLVER_URL must be an HTTP(S) endpoint without credentials, a query, or a fragment");
+        }
+    }
+
     if (env.sessionEnabled && env.jwtSecret.length < 16) {
         throw new Error("JWT_SECRET env is too short (must be at least 16 characters long)");
     }

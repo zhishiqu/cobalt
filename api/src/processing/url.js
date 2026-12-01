@@ -9,6 +9,13 @@ import { friendlyServiceName } from "./service-alias.js";
 function aliasURL(url) {
     assert(url instanceof URL);
 
+    if (url.hostname === "channels.weixin.qq.com"
+        && /^https?:$/.test(url.protocol)
+        && /^\/finder-preview\/pages\/sph\/?$/.test(url.pathname)) {
+        const id = url.searchParams.get("id");
+        if (id) return new URL("https://" + services.weixin.hostname + "/sph/" + encodeURIComponent(id));
+    }
+
     const host = psl.parse(url.hostname);
     const parts = url.pathname.split('/');
 
@@ -167,11 +174,15 @@ function cleanURL(url) {
 }
 
 function getHostIfValid(url) {
+    if (url.hostname === services.weixin.hostname) {
+        return /^https?:$/.test(url.protocol) ? "weixin" : undefined;
+    }
+
     const host = psl.parse(url.hostname);
     if (host.error) return;
 
     const service = services[host.sld];
-    if (!service) return;
+    if (!service || service.hostname) return;
     if ((service.tld ?? 'com') !== host.tld) return;
 
     const anySubdomainAllowed = service.subdomains === '*';

@@ -69,6 +69,8 @@ this document is not final and will expand over time. feel free to improve it!
 | YOUTUBE_ALLOW_BETTER_AUDIO       | `1`                      |
 | ENABLE_DEPRECATED_YOUTUBE_HLS    | `key`                    |
 | YOUTUBE_PLAYER_ID                | `abcdefff`               |
+| WECHAT_CHANNELS_RESOLVER_URL      | `http://127.0.0.1:8051/api/v1/parse` |
+| WECHAT_CHANNELS_MEDIA_HOSTS       | `cdn.example.com`        |
 
 [*view details*](#service-specific)
 
@@ -256,6 +258,18 @@ the value is a number, either `0` or `1`.
 
 ## service-specific
 [*jump to the table*](#service-specific-vars)
+
+### wechat channels
+
+set `WECHAT_CHANNELS_RESOLVER_URL` to a trusted self-hosted resolver endpoint to enable video and audio downloads from public wechat channels video share links (`https://weixin.qq.com/sph/…`).
+
+run the MIT-licensed media-parser with `API_ONLY=true` and configure its `YUANBAO_COOKIE` for wechat channels. on windows, run media-parser in a linux container since it uses python's `fcntl` module. keep the login credential in media-parser's own environment. set cobalt's resolver URL to `http://127.0.0.1:8051/api/v1/parse` when it can reach media-parser on loopback. for separate containers, use the resolver's network address. [media-parser deployment guide](https://github.com/ucmao/media-parser#-部署指南)
+
+the resolver receives a `GET` with a `url` query parameter. cobalt accepts media-parser's `retcode: 200` with `data.video_url`, or the compatible `code: 0` response with the mp4 URL in `data.data.feedInfo.videoUrl` or `data.feedInfo.videoUrl`. you can disable the feature with `DISABLED_SERVICES=weixin`.
+
+media must be an unencrypted mp4 reachable over https. `finder.video.qq.com` and `findervod.video.qq.com` are permitted by default. if your resolver uses a different cdn, set `WECHAT_CHANNELS_MEDIA_HOSTS` to a comma-separated list of additional trusted media hostnames.
+
+restart the api after setting the variables. paste a video share link into cobalt and choose `auto` for mp4 or `audio` for the configured audio format.
 
 ### CUSTOM_INNERTUBE_CLIENT
 innertube client that will be used instead of the default one.

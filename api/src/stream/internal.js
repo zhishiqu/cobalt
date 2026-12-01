@@ -2,6 +2,7 @@ import { request } from "undici";
 import { Readable } from "node:stream";
 import { closeRequest, getHeaders, pipe } from "./shared.js";
 import { handleHlsPlaylist, isHlsResponse, probeInternalHLSTunnel } from "./internal-hls.js";
+import { isWeixinMediaResponse } from "../processing/services/weixin.js";
 
 const CHUNK_SIZE = BigInt(8e6); // 8 MB
 const min = (a, b) => a < b ? a : b;
@@ -105,6 +106,7 @@ async function handleChunkedStream(streamInfo, res) {
 async function handleGenericStream(streamInfo, res) {
     const { signal } = streamInfo.controller;
     const cleanup = () => res.end();
+    const isWeixin = streamInfo.service === 'weixin';
 
     try {
         const fileResponse = await request(streamInfo.url, {
@@ -114,12 +116,16 @@ async function handleGenericStream(streamInfo, res) {
             },
             dispatcher: streamInfo.dispatcher,
             signal,
-            maxRedirections: 16
+            maxRedirections: isWeixin ? 0 : 16
         });
 
-        res.status(fileResponse.statusCode);
         fileResponse.body.on('error', () => {});
+        if (isWeixin && !isWeixinMediaResponse(fileResponse)) {
+            fileResponse.body.destroy();
+            return res.status(502).end();
+        }
 
+        res.status(fileResponse.statusCode);
         const isHls = isHlsResponse(fileResponse, streamInfo);
 
         for (const [ name, value ] of Object.entries(fileResponse.headers)) {
@@ -178,7 +184,7 @@ export async function probeInternalTunnel(streamInfo) {
             headers,
             dispatcher: streamInfo.dispatcher,
             signal,
-            maxRedirections: 16
+            maxRedirections: streamInfo.service === 'weixin' ? 0 : 16
         });
 
         if (response.statusCode !== 200)

@@ -81,6 +81,8 @@ export const testers = {
         (pattern.ownerId?.length <= 10 && pattern.videoId?.length <= 10) ||
         (pattern.ownerId?.length <= 10 && pattern.videoId?.length <= 10 && pattern.videoId?.accessKey <= 18),
 
+    "weixin": pattern => /^[\w-]{1,64}$/.test(pattern.id ?? ""),
+
     "youtube": pattern =>
         pattern.id?.length <= 11,
 }

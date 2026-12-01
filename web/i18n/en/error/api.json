@@ -51,6 +51,8 @@
     "content.post.private": "couldn't get anything about this post because it's from a private account. try a different link!",
     "content.post.age": "this post is age-restricted, so i can't access it anonymously. try again or try a different link!",
 
+    "weixin.resolver_login_required": "the wechat channels resolver needs a valid tencent yuanbao login. update the login settings on your resolver and try again.",
+
     "youtube.no_matching_format": "youtube didn't return any acceptable formats. cobalt may not support them or they're re-encoding on youtube's side. try again a bit later, but if this issue sticks, please report it!",
     "youtube.decipher": "youtube updated its decipher algorithm and i couldn't extract the info about the video. try again in a few seconds, but if this issue sticks, please report it!",
     "youtube.login": "couldn't get this video because youtube asked the processing instance to prove that it's not a bot. try again in a few seconds, but if it still doesn't work, please report this issue!",

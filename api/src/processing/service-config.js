@@ -205,6 +205,10 @@ export const services = {
         subdomains: ["m"],
         altDomains: ["vkvideo.ru", "vk.ru"],
     },
+    weixin: {
+        hostname: "weixin.qq.com",
+        patterns: ["sph/:id"],
+    },
     youtube: {
         patterns: [
             "watch?v=:id",

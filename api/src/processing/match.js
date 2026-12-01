@@ -29,6 +29,7 @@ import loom from "./services/loom.js";
 import facebook from "./services/facebook.js";
 import bluesky from "./services/bluesky.js";
 import newgrounds from "./services/newgrounds.js";
+import weixin from "./services/weixin.js";
 
 let freebind;
 
@@ -264,6 +265,10 @@ export default async function({ host, patternMatch, params, authType }) {
                     ...patternMatch,
                     quality: params.videoQuality,
                 });
+                break;
+
+            case "weixin":
+                r = await weixin(patternMatch);
                 break;
 
             default:

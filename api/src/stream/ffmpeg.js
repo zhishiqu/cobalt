@@ -100,6 +100,7 @@ const remux = async (streamInfo, res) => {
     const format = streamInfo.filename.split('.').pop();
     const urls = Array.isArray(streamInfo.urls) ? streamInfo.urls : [streamInfo.urls];
     const args = urls.flatMap(url => ['-i', url]);
+    if (streamInfo.service === 'weixin') args.unshift('-f', 'mov');
 
     // if the stream type is merge, we expect two URLs
     if (streamInfo.type === 'merge' && urls.length !== 2) {
@@ -154,6 +155,7 @@ const remux = async (streamInfo, res) => {
 
 const convertAudio = async (streamInfo, res) => {
     const args = [
+        ...(streamInfo.service === 'weixin' ? ['-f', 'mov'] : []),
         '-i', streamInfo.urls,
         '-vn',
         ...(streamInfo.audioCopy ? ['-c:a', 'copy'] : ['-b:a', `${streamInfo.audioBitrate}k`]),
@@ -167,7 +169,7 @@ const convertAudio = async (streamInfo, res) => {
         args.push('-vbr', 'off');
     }
 
-    if (streamInfo.audioFormat === 'mp4a') {
+    if (streamInfo.audioFormat === 'mp4a' || streamInfo.audioFormat === 'm4a') {
         args.push('-movflags', 'frag_keyframe+empty_moov');
     }
 

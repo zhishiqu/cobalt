@@ -180,6 +180,7 @@ export default function({
 
                 case "ok":
                 case "newgrounds":
+                case "weixin":
                     params = { type: "proxy" };
                     break;
 

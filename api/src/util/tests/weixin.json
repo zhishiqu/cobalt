@@ -1,0 +1,38 @@
+[
+    {
+        "name": "mp4 from share link",
+        "url": "https://weixin.qq.com/sph/CobaltVideo?from=share",
+        "params": {},
+        "expected": { "code": 200, "status": "tunnel" }
+    },
+    {
+        "name": "mp3 from preview link",
+        "url": "https://channels.weixin.qq.com/finder-preview/pages/sph?id=CobaltVideo",
+        "params": { "downloadMode": "audio", "audioFormat": "mp3" },
+        "expected": { "code": 200, "status": "tunnel" }
+    },
+    {
+        "name": "browser audio conversion",
+        "url": "https://weixin.qq.com/sph/CobaltVideo",
+        "params": { "downloadMode": "audio", "localProcessing": "forced" },
+        "expected": { "code": 200, "status": "local-processing" }
+    },
+    {
+        "name": "compatible self-hosted resolver",
+        "url": "https://weixin.qq.com/sph/CobaltLegacy",
+        "params": {},
+        "expected": { "code": 200, "status": "tunnel" }
+    },
+    {
+        "name": "gallery isn't video",
+        "url": "https://weixin.qq.com/sph/CobaltGallery",
+        "params": {},
+        "expected": { "code": 400, "status": "error", "errorCode": "error.api.content.video.unavailable" }
+    },
+    {
+        "name": "resolver login required",
+        "url": "https://weixin.qq.com/sph/CobaltAuth",
+        "params": {},
+        "expected": { "code": 400, "status": "error", "errorCode": "error.api.weixin.resolver_login_required" }
+    }
+]
