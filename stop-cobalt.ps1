@@ -50,7 +50,7 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     return
 }
 
-& docker info 2>$null | Out-Null
+& $env:ComSpec /d /c "docker info >nul 2>nul"
 if ($LASTEXITCODE -ne 0) {
     Write-Warning "Docker 引擎未运行，视频号解析容器会随 Docker Desktop 停止，无需额外操作。"
     return
