@@ -29,6 +29,12 @@ cobalt is a media downloader that doesn't piss you off. it's friendly, efficient
 
 paste the link, get the file, move on. that simple, just how it should be.
 
+### macOS 本地启停
+
+在项目根目录运行 `pnpm install` 安装依赖。之后运行 `pnpm start` 启动后台服务，打开 [Cobalt 网页](http://127.0.0.1:5173/)。用完后运行 `pnpm stop`，网页、API 和本地解析器会一起停止。
+
+下载视频号音频时，粘贴分享链接，选择「音频」，再点击 `>>`。默认解析器会把视频号分享链接发送给 BugPk。使用自托管解析器时，在 [`api/.env`](docs/api-env-variables.md#wechat-channels) 中设置 `WECHAT_CHANNELS_RESOLVER_URL`，然后重启服务。运行日志在 `.cobalt-local/server.log`。
+
 ### cobalt monorepo
 this monorepo includes source code for api, frontend, and related packages:
 - [api tree & readme](/api/)

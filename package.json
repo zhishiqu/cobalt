@@ -1,6 +1,10 @@
 {
     "name": "cobalt",
     "packageManager": "pnpm@9.6.0",
+    "scripts": {
+        "start": "node scripts/cobalt-local.mjs start",
+        "stop": "node scripts/cobalt-local.mjs stop"
+    },
     "engines": {
         "pnpm": ">=9"
     }
